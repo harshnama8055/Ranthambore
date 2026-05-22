@@ -1,0 +1,54 @@
+<header class="nav-shell">
+  <div class="nav-top">
+    <a class="brand" routerLink="/" aria-label="Ranthambhore home">
+      <img class="brand-image" src="assets/forest/tiger.jpg" alt="Ranthambhore logo" />
+      <span class="brand-copy">
+        <strong>Ranthambhore</strong>
+        <small>Safari booking</small>
+      </span>
+    </a>
+
+    <div class="search-wrap">
+      <label class="search-box" aria-label="Search site">
+        <input
+          type="search"
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search safari, hotel name, zone or package..."
+        />
+        <button type="button" aria-label="Search" (click)="submitSearch()">⌕</button>
+      </label>
+
+      <div class="search-results" *ngIf="searchOpen">
+        <button
+          type="button"
+          class="search-result"
+          *ngFor="let result of results"
+          (click)="selectResult(result)">
+          <span>{{ result.kind }}</span>
+          <strong>{{ result.title }}</strong>
+          <small>{{ result.detail }}</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-icons" aria-label="Quick actions">
+      <button type="button" class="icon-btn" aria-label="Profile" (click)="goToContact()">☺</button>
+      <button type="button" class="icon-btn" aria-label="Wishlist" (click)="goToHotels()">♡</button>
+      <button type="button" class="icon-btn cart-btn" aria-label="Cart" (click)="goToContact()">
+        <span>🧳</span>
+        <em>1</em>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-bottom">
+      <nav class="nav-links" aria-label="Primary navigation">
+      <a routerLink="/"><span>🏠</span><em>Home</em></a>
+      <a routerLink="/safari"><span>🐅</span><em>Safari</em></a>
+      <a routerLink="/hotel"><span>🏨</span><em>Hotel</em></a>
+      <a routerLink="/explorer"><span>🧭</span><em>Explorer</em></a>
+      <a routerLink="/contact"><span>☎</span><em>Contact US</em></a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+:host { display:block; }
+.admin-shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;background:#f5f7fb;color:#243047}
+.content{padding:18px 20px}
+.panel{background:#fff;border:1px solid #e7ebf3;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(28,44,79,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:8px;color:#4a5670}
+input{height:44px;padding:0 12px;border:1px solid #e6ebf5;border-radius:12px}
+.primary{height:44px;border:none;border-radius:12px;background:#5a8cff;color:#fff}
+@media (max-width:1100px){.admin-shell{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}

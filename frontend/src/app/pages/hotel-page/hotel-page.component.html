@@ -1,0 +1,8 @@
+<div class="page-shell">
+  <app-navbar />
+  <main>
+    <app-hotel-section [hotels]="home?.hotels || []" (hotelSelected)="selectHotel($event)" />
+    <p class="status" *ngIf="error">{{ error }}</p>
+  </main>
+  <app-footer />
+</div>

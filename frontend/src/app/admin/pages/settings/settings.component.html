@@ -1,0 +1,10 @@
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-admin-sidebar [items]="sidebarItems" [activeSection]="activeSection" [collapsed]="sidebarCollapsed" [adminName]="adminName" (toggle)="toggleSidebar()" (logout)="logout()"></app-admin-sidebar>
+  <main class="content">
+    <app-admin-topbar (toggleSidebar)="toggleSidebar()" (refresh)="toggleSidebar()"></app-admin-topbar>
+    <section class="panel">
+      <h1>Settings</h1>
+      <p>Session, profile, and admin preferences will appear here.</p>
+    </section>
+  </main>
+</div>

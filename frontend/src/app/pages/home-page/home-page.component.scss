@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.page-shell {
+  min-height: 100vh;
+  color: #16201a;
+  background:
+    radial-gradient(circle at top left, rgba(118, 200, 147, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(219, 177, 74, 0.1), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f7faf7 44%, #eef5f0 100%);
+}
+
+main {
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 0 16px 16px;
+  }
+}

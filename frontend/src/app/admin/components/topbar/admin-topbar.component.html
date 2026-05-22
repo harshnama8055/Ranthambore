@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn" type="button" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">☰</button>
+    <label class="search-box" aria-label="Search dashboard">
+      <span>⌕</span>
+      <input type="search" placeholder="Ctrl + K" />
+    </label>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" type="button" (click)="refresh.emit()">Refresh</button>
+    <button class="icon-btn" type="button">Theme</button>
+    <button class="icon-btn" type="button">Settings</button>
+    <button class="icon-btn" type="button">Star</button>
+    <div class="notify">3</div>
+    <div class="profile-avatar small">AA</div>
+  </div>
+</header>

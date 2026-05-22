@@ -1,0 +1,140 @@
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-admin-sidebar
+    [items]="sidebarItems"
+    [activeSection]="activeSection"
+    [collapsed]="sidebarCollapsed"
+    [adminName]="adminName"
+    (sectionChange)="setActive($event)"
+    (toggle)="toggleSidebar()"
+    (logout)="confirmLogout()">
+  </app-admin-sidebar>
+
+  <main class="content">
+    <app-admin-topbar (toggleSidebar)="toggleSidebar()" (refresh)="refresh()"></app-admin-topbar>
+
+    <section class="hero-banner" id="overview">
+      <div class="banner-copy">
+        <h1>Explore Redesigned Able Pro</h1>
+        <p>The brand new user interface with powerful dashboard components and clean admin control.</p>
+        <a class="banner-btn" href="#charts">CodedThemes</a>
+      </div>
+      <div class="banner-graphic" aria-hidden="true">
+        <span>PRO</span>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card blue" *ngIf="overview as data">
+        <p>All Bookings</p>
+        <strong>{{ data.bookings }}</strong>
+        <span>from backend</span>
+      </article>
+      <article class="stat-card amber" *ngIf="overview as data">
+        <p>Safari Slots</p>
+        <strong>{{ data.safariSlots }}</strong>
+        <span>live timetable</span>
+      </article>
+      <article class="stat-card green" *ngIf="overview as data">
+        <p>Hotels</p>
+        <strong>{{ data.hotelPackages }}</strong>
+        <span>available stays</span>
+      </article>
+      <article class="stat-card red" *ngIf="overview as data">
+        <p>Sold Out</p>
+        <strong>{{ data.soldOutSlots }}</strong>
+        <span>capacity alerts</span>
+      </article>
+    </section>
+
+    <section class="section" id="charts">
+      <div class="section-heading row">
+        <p>Repeat customer rate</p>
+        <span>5.44%</span>
+      </div>
+      <div class="panel chart-panel">
+        <div class="chart-placeholder">
+          <div class="chart-wave"></div>
+          <div class="chart-wave second"></div>
+          <div class="chart-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section two-col" id="timings">
+      <div class="panel">
+        <div class="section-heading">
+          <p>Timetable control</p>
+          <h3>Add safari slot</h3>
+        </div>
+        <form class="booking-form" (ngSubmit)="addSlot()">
+          <label>Date<input [(ngModel)]="slot.date" name="date" type="date" /></label>
+          <label>Safari<input [(ngModel)]="slot.safari" name="safari" /></label>
+          <label>Start time<input [(ngModel)]="slot.startTime" name="startTime" /></label>
+          <label>End time<input [(ngModel)]="slot.endTime" name="endTime" /></label>
+          <label>Seats<input [(ngModel)]="slot.remainingSeats" name="remainingSeats" type="number" min="0" /></label>
+          <label>Status<input [(ngModel)]="slot.status" name="status" /></label>
+          <button class="primary full" type="submit">Save slot</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="section-heading row">
+          <p>Project - Able Pro</p>
+          <a href="#bookings">View all →</a>
+        </div>
+        <div class="mini-list">
+          <article *ngFor="let action of quickActions" class="mini-item">
+            <strong>{{ action.label }}</strong>
+            <small>{{ action.detail }}</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bookings">
+      <div class="panel">
+        <div class="section-heading">
+          <p>Recent bookings</p>
+          <h3>Guest requests</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Reference</th><th>Guest</th><th>Type</th><th>Date</th><th>Guests</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let booking of bookings">
+                <td>{{ booking['bookingId'] }}</td>
+                <td>{{ booking['reference'] }}</td>
+                <td>{{ booking['guestName'] }}</td>
+                <td>{{ booking['bookingType'] }}</td>
+                <td>{{ booking['date'] }}</td>
+                <td>{{ booking['guests'] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="settings">
+      <div class="stats-grid slim">
+        <article class="stat-card soft">
+          <p>Bookings loaded</p>
+          <strong>{{ bookingCount }}</strong>
+          <span>from backend</span>
+        </article>
+        <article class="stat-card soft">
+          <p>Timetable rows</p>
+          <strong>{{ itineraryCount }}</strong>
+          <span>from backend</span>
+        </article>
+      </div>
+      <p class="feedback error" *ngIf="error">{{ error }}</p>
+      <p class="feedback success" *ngIf="success">{{ success }}</p>
+      <p class="feedback muted" *ngIf="loading">Loading admin data...</p>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,12 @@
+<div class="page-shell">
+  <app-navbar />
+  <main>
+    <app-safari-section
+      [safaris]="home?.safaris || []"
+      [timetable]="home?.timetable || []"
+      (safariSelected)="selectSafari($event)"
+    />
+    <p class="status" *ngIf="error">{{ error }}</p>
+  </main>
+  <app-footer />
+</div>

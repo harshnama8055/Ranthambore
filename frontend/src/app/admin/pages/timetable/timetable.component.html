@@ -1,0 +1,18 @@
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-admin-sidebar [items]="sidebarItems" [activeSection]="activeSection" [collapsed]="sidebarCollapsed" [adminName]="adminName" (toggle)="toggleSidebar()" (logout)="logout()"></app-admin-sidebar>
+  <main class="content">
+    <app-admin-topbar (toggleSidebar)="toggleSidebar()" (refresh)="refresh()"></app-admin-topbar>
+    <section class="panel">
+      <h1>Timetable</h1>
+      <form class="grid" (ngSubmit)="save()">
+        <label>Date<input [(ngModel)]="slot.date" name="date" type="date"></label>
+        <label>Safari<input [(ngModel)]="slot.safari" name="safari"></label>
+        <label>Start<input [(ngModel)]="slot.startTime" name="startTime"></label>
+        <label>End<input [(ngModel)]="slot.endTime" name="endTime"></label>
+        <label>Seats<input [(ngModel)]="slot.remainingSeats" name="remainingSeats" type="number"></label>
+        <label>Status<input [(ngModel)]="slot.status" name="status"></label>
+        <button class="primary" type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+</div>

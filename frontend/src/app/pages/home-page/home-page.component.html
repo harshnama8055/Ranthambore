@@ -1,0 +1,38 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <main>
+    <app-hero-section
+      [title]="home?.title || defaultTitle"
+      [subtitle]="home?.subtitle || defaultSubtitle"
+      [stats]="home?.stats"
+      [loading]="loading"
+    />
+
+    <app-safari-section
+      id="safari"
+      [safaris]="home?.safaris || []"
+      [timetable]="home?.timetable || []"
+      (safariSelected)="selectSafari($event)"
+    />
+
+    <app-hotel-section
+      id="hotel"
+      [hotels]="home?.hotels || []"
+      (hotelSelected)="selectHotel($event)"
+    />
+
+    <app-explorer-section id="explorer" />
+
+    <app-contact-section
+      id="content"
+      [booking]="booking"
+      [loading]="loading"
+      [error]="error"
+      [success]="success"
+      (submitted)="submit()"
+    />
+  </main>
+
+  <app-footer />
+</div>

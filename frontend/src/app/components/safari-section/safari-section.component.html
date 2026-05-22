@@ -1,0 +1,49 @@
+<section class="section-wrap">
+  <div class="section-head">
+    <p>Safari</p>
+    <h2>Choose the right forest drive</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card" *ngFor="let safari of safaris; let i = index">
+      <img class="card-image" [src]="cardImages[i % cardImages.length]" alt="Safari view" />
+      <div class="badge">{{ safari.time }}</div>
+      <h3>{{ safari.name }}</h3>
+      <p>{{ safari.note }}</p>
+      <div class="foot">
+        <strong>₹{{ safari.price }}</strong>
+        <span>{{ safari.availableSeats }} seats left</span>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="action-btn primary" (click)="chooseSafari(safari)">Book safari</button>
+        <button type="button" class="action-btn ghost" [title]="safari.time">View time</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="schedule">
+    <div class="section-head compact">
+      <p>Timetable</p>
+      <h3>Safari month schedule</h3>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Months</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of timetableRows">
+            <td>{{ row.months }}</td>
+            <td>{{ row.morning }}</td>
+            <td>{{ row.afternoon }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

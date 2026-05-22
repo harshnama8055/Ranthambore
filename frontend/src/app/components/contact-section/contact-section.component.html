@@ -1,0 +1,85 @@
+<section class="section-wrap">
+  <div class="section-head">
+    <p>Contact</p>
+    <h2>Send your booking request</h2>
+  </div>
+
+  <div class="contact-grid">
+    <form class="booking-form" (ngSubmit)="submitted.emit()">
+      <label>
+        Guest name
+        <input [(ngModel)]="booking.guestName" name="guestName" required />
+      </label>
+      <label>
+        Mobile
+        <input [(ngModel)]="booking.mobile" name="mobile" required />
+      </label>
+      <label>
+        Email
+        <input [(ngModel)]="booking.email" name="email" type="email" required />
+      </label>
+      <label>
+        Booking type
+        <select [(ngModel)]="booking.bookingType" name="bookingType">
+          <option value="safari">Safari</option>
+          <option value="hotel">Hotel</option>
+        </select>
+      </label>
+      <label>
+        Package name
+        <input [(ngModel)]="booking.packageName" name="packageName" />
+      </label>
+      <label>
+        Package ID
+        <input [(ngModel)]="booking.packageId" name="packageId" type="number" min="1" />
+      </label>
+      <label>
+        Room ID
+        <input [(ngModel)]="booking.roomId" name="roomId" type="number" min="1" />
+      </label>
+      <label>
+        Time
+        <input [(ngModel)]="booking.time" name="time" />
+      </label>
+      <label>
+        Amount
+        <input [(ngModel)]="booking.amount" name="amount" type="number" min="0" />
+      </label>
+      <label>
+        Date
+        <input [(ngModel)]="booking.date" name="date" type="date" />
+      </label>
+      <label>
+        Guests
+        <input [(ngModel)]="booking.guests" name="guests" type="number" min="1" />
+      </label>
+      <label class="full">
+        Notes
+        <textarea [(ngModel)]="booking.notes" name="notes" rows="4"></textarea>
+      </label>
+      <button class="primary full" type="submit">Confirm booking</button>
+    </form>
+
+    <aside class="info-card">
+      <h3>Friendly help and clear follow-up</h3>
+      <div class="selected-summary" *ngIf="booking.packageName || booking.time || booking.amount">
+        <strong>Selected package</strong>
+        <p *ngIf="booking.packageName">{{ booking.packageName }}</p>
+        <p *ngIf="booking.time">Time: {{ booking.time }}</p>
+        <p *ngIf="booking.amount">Amount: ₹{{ booking.amount }}</p>
+      </div>
+      <p>
+        We keep this section simple so guests can complete the request quickly on mobile,
+        tablet, or desktop without getting lost.
+      </p>
+      <ul>
+        <li>Fast booking flow</li>
+        <li>Clean confirmation text</li>
+        <li>Designed for repeat visitors</li>
+      </ul>
+      <p class="feedback error" *ngIf="error">{{ error }}</p>
+      <p class="feedback success" *ngIf="success">{{ success }}</p>
+      <p class="feedback muted" *ngIf="loading">Loading live booking data...</p>
+    </aside>
+  </div>
+</section>

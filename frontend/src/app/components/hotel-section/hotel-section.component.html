@@ -1,0 +1,23 @@
+<section class="section-wrap">
+  <div class="section-head">
+    <p>Hotel</p>
+    <h2>Stay close to the reserve</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card" *ngFor="let hotel of hotels; let i = index">
+      <img class="card-image" [src]="cardImages[i % cardImages.length]" alt="Hotel and nature view" />
+      <div class="badge">{{ hotel.category }}</div>
+      <h3>{{ hotel.name }}</h3>
+      <p>{{ hotel.description }}</p>
+      <div class="foot">
+        <strong>₹{{ hotel.pricePerNight }}</strong>
+        <span>per night</span>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="action-btn primary" (click)="chooseHotel(hotel)">Book hotel</button>
+        <button type="button" class="action-btn ghost" [title]="hotel.category">Details</button>
+      </div>
+    </article>
+  </div>
+</section>

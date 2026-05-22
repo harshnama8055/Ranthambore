@@ -1,0 +1,71 @@
+<div class="page-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Authenticated admin panel</p>
+      <h1>Welcome, {{ adminName }}</h1>
+    </div>
+    <div class="actions">
+      <button class="secondary" type="button" (click)="refresh()">Refresh data</button>
+      <button class="secondary danger" type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="panel">
+      <p class="kicker">Operations view</p>
+      <h2>Keep safari timings, bookings, and hotel inventory under control.</h2>
+      <p class="lead">Bearer token authentication keeps this dashboard private while still making the API easy to inspect and maintain.</p>
+      <div class="stats" *ngIf="overview as data">
+        <article><strong>{{ data.bookings }}</strong><span>Bookings</span></article>
+        <article><strong>{{ data.safariSlots }}</strong><span>Safari slots</span></article>
+        <article><strong>{{ data.hotelPackages }}</strong><span>Hotels</span></article>
+        <article><strong>{{ data.soldOutSlots }}</strong><span>Sold out slots</span></article>
+      </div>
+    </div>
+    <aside class="panel highlight">
+      <p>Live notes</p>
+      <ul>
+        <li>Separate login flow</li>
+        <li>Token-protected API calls</li>
+        <li>Clear controller and service split</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><p>Timetable control</p><h3>Add safari slot</h3></div>
+    <form class="booking-form" (ngSubmit)="addSlot()">
+      <label>Date<input [(ngModel)]="slot.date" name="date" type="date" /></label>
+      <label>Safari<input [(ngModel)]="slot.safari" name="safari" /></label>
+      <label>Start time<input [(ngModel)]="slot.startTime" name="startTime" /></label>
+      <label>End time<input [(ngModel)]="slot.endTime" name="endTime" /></label>
+      <label>Seats<input [(ngModel)]="slot.remainingSeats" name="remainingSeats" type="number" min="0" /></label>
+      <label>Status<input [(ngModel)]="slot.status" name="status" /></label>
+      <button class="primary full" type="submit">Save slot</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><p>Recent bookings</p><h3>Guest requests</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Reference</th><th>Guest</th><th>Type</th><th>Date</th><th>Guests</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of bookings">
+            <td>{{ booking['bookingId'] }}</td>
+            <td>{{ booking['reference'] }}</td>
+            <td>{{ booking['guestName'] }}</td>
+            <td>{{ booking['bookingType'] }}</td>
+            <td>{{ booking['date'] }}</td>
+            <td>{{ booking['guests'] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="feedback error" *ngIf="error">{{ error }}</p>
+    <p class="feedback success" *ngIf="success">{{ success }}</p>
+    <p class="feedback muted" *ngIf="loading">Loading admin data...</p>
+  </section>
+</div>

@@ -1,0 +1,147 @@
+:host {
+  display: block;
+}
+
+.hero-cover {
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: clamp(540px, 82vh, 860px);
+  padding: 18px;
+  border-radius: 34px;
+  background:
+    linear-gradient(rgba(15, 23, 16, 0.02), rgba(15, 23, 16, 0.02)),
+    url('/assets/forest/forest.jpg') center top / cover no-repeat;
+  box-shadow: 0 24px 70px rgba(31, 59, 43, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.08)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.06));
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 28px 28px auto 28px;
+  width: auto;
+  padding: clamp(28px, 4vw, 50px) clamp(28px, 5vw, 56px);
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 18px 0 rgba(15, 66, 45, 0.38),
+    0 24px 70px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #2f7d53;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 0;
+  color: #16201a;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(2.8rem, 5.9vw, 5.4rem);
+  line-height: 1;
+  max-width: 14ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.subtitle {
+  margin: 16px auto 0;
+  max-width: 68ch;
+  color: #4a5a51;
+  font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: none;
+}
+
+.primary {
+  color: #06110a;
+  background: linear-gradient(135deg, #a0f3b4, #68c98a);
+  font-weight: 800;
+}
+
+.secondary {
+  color: #16201a;
+  border: 1px solid rgba(18, 51, 34, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.primary:hover,
+.secondary:hover {
+  transform: none;
+  filter: none;
+}
+
+.hero-tiger {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  width: min(22vw, 260px);
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  z-index: 0;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.18));
+}
+
+@media (max-width: 720px) {
+  .hero-cover {
+    min-height: 500px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+
+  .hero-overlay {
+    inset: 14px 14px auto 14px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 10vw, 3.4rem);
+    max-width: none;
+  }
+
+  .subtitle {
+    font-size: 0.98rem;
+  }
+
+  .hero-tiger {
+    width: 160px;
+    left: 12px;
+  }
+}

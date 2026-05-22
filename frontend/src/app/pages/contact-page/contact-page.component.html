@@ -1,0 +1,13 @@
+<div class="page-shell">
+  <app-navbar />
+  <main>
+    <app-contact-section
+      [booking]="booking"
+      [loading]="loading"
+      [error]="error"
+      [success]="success"
+      (submitted)="submit()"
+    />
+  </main>
+  <app-footer />
+</div>

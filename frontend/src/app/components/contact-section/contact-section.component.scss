@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+.section-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+}
+
+.section-head p {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #7fd196;
+  font-size: 0.76rem;
+}
+
+.section-head h2,
+.info-card h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #16201a;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 16px;
+}
+
+.booking-form,
+.info-card {
+  border-radius: 24px;
+  border: 1px solid rgba(18, 51, 34, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 55px rgba(31, 59, 43, 0.08);
+}
+
+.booking-form {
+  padding: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 8px;
+  color: #4a5a51;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(18, 51, 34, 0.14);
+  background: rgba(255, 255, 255, 1);
+  color: #16201a;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.primary {
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #88e39f, #4db573);
+  color: #06110a;
+  font-weight: 800;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.info-card {
+  padding: 24px;
+}
+
+.selected-summary {
+  margin: 16px 0 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(47, 125, 83, 0.06);
+  border: 1px solid rgba(47, 125, 83, 0.12);
+}
+
+.selected-summary strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.selected-summary p {
+  margin: 4px 0;
+}
+
+.info-card p,
+.info-card li {
+  color: #4a5a51;
+  line-height: 1.8;
+}
+
+.feedback {
+  margin-top: 14px;
+}
+
+.feedback.error {
+  color: #ffb5b5;
+}
+
+.feedback.success {
+  color: #aef0c0;
+}
+
+.feedback.muted {
+  opacity: 0.78;
+}
+
+@media (max-width: 960px) {
+  .contact-grid,
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+}

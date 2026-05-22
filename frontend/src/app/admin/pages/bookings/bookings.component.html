@@ -1,0 +1,30 @@
+
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-admin-sidebar
+    [items]="sidebarItems"
+    [activeSection]="activeSection"
+    [collapsed]="sidebarCollapsed"
+    [adminName]="adminName"
+    (toggle)="toggleSidebar()"
+    (logout)="logout()">
+  </app-admin-sidebar>
+
+  <main class="content">
+    <app-admin-topbar (toggleSidebar)="toggleSidebar()" (refresh)="refresh()"></app-admin-topbar>
+    <section class="panel">
+      <h1>Bookings</h1>
+      <table>
+        <thead><tr><th>ID</th><th>Reference</th><th>Guest</th><th>Type</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let booking of bookings">
+            <td>{{ booking['bookingId'] }}</td>
+            <td>{{ booking['reference'] }}</td>
+            <td>{{ booking['guestName'] }}</td>
+            <td>{{ booking['bookingType'] }}</td>
+            <td>{{ booking['date'] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>

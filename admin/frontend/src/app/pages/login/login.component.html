@@ -1,0 +1,26 @@
+<div class="login-shell">
+  <section class="login-card">
+    <p class="eyebrow">Ranthambhore admin access</p>
+    <h1>Sign in to the control panel</h1>
+    <p class="lead">
+      Use the admin API token login to manage safari slots, bookings, and dashboard data.
+    </p>
+
+    <form class="login-form" (ngSubmit)="login()">
+      <label>
+        Username
+        <input [(ngModel)]="form.username" name="username" autocomplete="username" />
+      </label>
+      <label>
+        Password
+        <input [(ngModel)]="form.password" name="password" type="password" autocomplete="current-password" />
+      </label>
+      <button class="primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="hint">Default demo credentials: admin / Admin&#64;123</p>
+  </section>
+</div>
